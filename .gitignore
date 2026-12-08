@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Next.js build outputs
+.next/
+.next-prod/
+out/
+build/
+next-env.d.ts
+
+# Environment files
+.env
+.env*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+
+# Local design references & large raw Flow video-generation packs (kept locally)
+Beejom Website Design Mock (1).html
+Gemini_Generated_Image_ns2hldns2hldns2h.png
+website hero directoion/
