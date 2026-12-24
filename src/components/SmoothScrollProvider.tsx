@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,16 +9,27 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface MotionContextValue {
   prefersReducedMotion: boolean;
+  scrollTo: (targetY: number) => void;
 }
 
-const MotionContext = createContext<MotionContextValue>({ prefersReducedMotion: false });
+const MotionContext = createContext<MotionContextValue>({
+  prefersReducedMotion: false,
+  scrollTo: (targetY) => {
+    if (typeof window !== "undefined") window.scrollTo({ top: targetY, behavior: "smooth" });
+  },
+});
 
 export function useReducedMotion() {
   return useContext(MotionContext).prefersReducedMotion;
 }
 
+export function useSmoothScrollTo() {
+  return useContext(MotionContext).scrollTo;
+}
+
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -35,12 +46,15 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       return;
     }
 
+    // Crisp lerp smoothing (no floaty duration tail) so wheel/trackpad feels immediate and silky.
+    // All ScrollTriggers use scrub: true so there is zero double-smoothing lag.
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.12,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.25,
       smoothWheel: true,
-      touchMultiplier: 1.5,
     });
+    lenisRef.current = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -53,11 +67,20 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     return () => {
       gsap.ticker.remove(tickerFn);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, [prefersReducedMotion]);
 
+  const scrollTo = useCallback((targetY: number) => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(targetY, { duration: 0.85 });
+    } else if (typeof window !== "undefined") {
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
+  }, []);
+
   return (
-    <MotionContext.Provider value={{ prefersReducedMotion }}>
+    <MotionContext.Provider value={{ prefersReducedMotion, scrollTo }}>
       {children}
     </MotionContext.Provider>
   );

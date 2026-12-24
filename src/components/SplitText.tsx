@@ -46,6 +46,11 @@ export function SplitText({
           delay,
           ease: "power3.out",
           clearProps: "transform",
+          onComplete: () => {
+            ref.current?.querySelectorAll<HTMLElement>("[data-split-mask]").forEach((m) => {
+              m.style.overflow = "visible";
+            });
+          },
           ...(immediate
             ? {}
             : {
@@ -77,13 +82,17 @@ export function SplitText({
   }
 
   return (
-    <div ref={ref} className="overflow-hidden">
+    <div ref={ref}>
       <Tag className={className}>
         {items.map((child, idx) => {
           if (typeof child === "string" || typeof child === "number") {
             return (
-              <span key={idx} className="inline-block overflow-hidden align-top">
-                <span data-split-line className="inline-block will-change-transform">
+              <span
+                key={idx}
+                data-split-mask
+                className="inline-block overflow-hidden pb-[0.34em] -mb-[0.34em] pt-[0.06em] -mt-[0.06em] pr-[0.08em] -mr-[0.08em] align-top"
+              >
+                <span data-split-line className="inline-block">
                   {child}
                 </span>
               </span>
@@ -93,8 +102,12 @@ export function SplitText({
             return <br key={idx} />;
           }
           return (
-            <span key={idx} className="inline-block overflow-hidden align-top">
-              <span data-split-line className="inline-block will-change-transform">
+            <span
+              key={idx}
+              data-split-mask
+              className="inline-block overflow-hidden pb-[0.34em] -mb-[0.34em] pt-[0.06em] -mt-[0.06em] pr-[0.08em] -mr-[0.08em] align-top"
+            >
+              <span data-split-line className="inline-block">
                 {child}
               </span>
             </span>

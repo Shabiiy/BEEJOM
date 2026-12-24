@@ -110,7 +110,7 @@ export function ImageReveal({
               trigger: wrapRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.5,
+              scrub: true,
             },
           }
         );
@@ -123,7 +123,7 @@ export function ImageReveal({
   return (
     <div
       ref={wrapRef}
-      className={`group relative overflow-hidden ${tornMask ? "torn-photo-mask" : "rounded-[4px]"} ${aspectClass} ${className}`}
+      className={`group relative overflow-hidden ${tornMask ? "torn-photo-mask" : "rounded-[6px]"} ${aspectClass} ${className}`}
     >
       <div ref={mediaRef} className="relative h-full w-full">
         <Image
@@ -132,7 +132,7 @@ export function ImageReveal({
           fill
           sizes={sizes}
           priority={priority}
-          decoding="sync"
+          decoding="async"
           className={`object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04] ${imgClassName}`}
         />
       </div>

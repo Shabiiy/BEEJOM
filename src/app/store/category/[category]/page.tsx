@@ -55,7 +55,7 @@ export default async function StoreCategoryPage({
         ]}
       />
 
-      <TornSection surface="paper" tearVariant={2}>
+      <TornSection surface="paper" edge="curve">
         <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-20 lg:px-14">
           <div className="mb-8 flex flex-wrap gap-2">
             <Link
@@ -104,8 +104,8 @@ export default async function StoreCategoryPage({
         </div>
       </TornSection>
 
-      <TornSection surface="forest" tearVariant={5}>
-        <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 lg:px-14">
+      <TornSection surface="forest" edge="diagonal">
+        <div className="mx-auto max-w-[1440px] px-5 pb-28 pt-16 md:px-10 md:pb-32 lg:px-14">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {STORE_POLICIES.map((pol) => (
               <div key={pol.title}>

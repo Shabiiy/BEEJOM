@@ -22,8 +22,8 @@ export const STORIES: StoryItem[] = [
     title: "[Story title]",
     isTitlePlaceholder: true,
     summary: "Featured story summary.",
-    image: "/images/our-story-illustration.jpg",
-    alt: "Illustrated farmer, child and cows walking through a village",
+    image: "/images/stays/gram-sanctuary-birds.jpg",
+    alt: "Aerial dawn view of Beejom Gram Sanctuary courtyard, birds, cattle paddocks and orchard",
     featured: true,
     readTime: "4 min read",
     bodyParagraphs: [

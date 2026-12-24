@@ -10,6 +10,8 @@
   --color-terracotta: #B56545;
   --color-mustard: #D7A62A;
   --color-mustard-soft: #EBC66A;
+  --color-logo-yellow: #F0C32A;
+  --color-logo-yellow-deep: #E5B21F;
   --color-maroon: #5A2525;
   --color-earth: #40342D;
   --color-bark: #2A1D10;
@@ -80,21 +82,131 @@ body {
   );
 }
 
-/* Marquee animation */
+/* Marquee animations (left & reverse right) */
 @keyframes beejom-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes beejom-marquee-reverse {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
 }
 
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: beejom-marquee 42s linear infinite;
+  animation: beejom-marquee 44s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: beejom-marquee-reverse 52s linear infinite;
+  will-change: transform;
 }
 
 .marquee-wrap:hover .marquee-track,
-.marquee-wrap:focus-within .marquee-track {
+.marquee-wrap:focus-within .marquee-track,
+.marquee-wrap:hover .marquee-track-reverse,
+.marquee-wrap:focus-within .marquee-track-reverse {
   animation-play-state: paused;
+}
+
+/* Slow pottery wheel rotation */
+@keyframes beejom-wheel-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.wheel-spin-slow {
+  animation: beejom-wheel-spin 28s linear infinite;
+}
+
+/* Gentle breathing Ken Burns for full-bleed interlude frames */
+@keyframes beejom-breathe {
+  0%, 100% { transform: scale(1.02); }
+  50% { transform: scale(1.08); }
+}
+
+.ambient-breathe {
+  animation: beejom-breathe 18s ease-in-out infinite;
+}
+
+/* Subtle linen weave texture for Bunkar */
+.khadi-texture {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(64, 52, 45, 0.04) 0px,
+      rgba(64, 52, 45, 0.04) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(64, 52, 45, 0.035) 0px,
+      rgba(64, 52, 45, 0.035) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+/* Soft pulsing ring halo for Play button & Visit map pin */
+@keyframes beejom-pulse-halo {
+  0% { transform: scale(0.92); opacity: 0.75; }
+  70% { transform: scale(1.38); opacity: 0; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+
+.pulse-halo {
+  animation: beejom-pulse-halo 2.6s ease-out infinite;
+}
+
+/* Gentle vertical levitation for ambient badges / floating notes */
+@keyframes beejom-float-soft {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+.float-soft {
+  animation: beejom-float-soft 6s ease-in-out infinite;
+}
+
+.float-soft-delayed {
+  animation: beejom-float-soft 7.5s ease-in-out -2.4s infinite;
+}
+
+/* Hide scrollbars cleanly for swipeable horizontal rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Soft editorial hairline link underline animation */
+.editorial-link {
+  position: relative;
+}
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s var(--ease-editorial);
+}
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
 }
 
 /* Ambient leaf/seed drift */
@@ -132,13 +244,19 @@ body {
 
 /* Reduced motion safeguards */
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .marquee-track,
+  .marquee-track-reverse {
     animation: none !important;
     width: auto;
     flex-wrap: wrap;
   }
   .ambient-drift-a,
-  .ambient-drift-b {
+  .ambient-drift-b,
+  .wheel-spin-slow,
+  .ambient-breathe,
+  .pulse-halo,
+  .float-soft,
+  .float-soft-delayed {
     animation: none !important;
   }
 }

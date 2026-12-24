@@ -196,52 +196,121 @@ export function PageHero({
   ctaHref,
   images,
 }: PageHeroProps) {
+  const heroRef = useRef<HTMLElement>(null);
+  const mediaRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (reducedMotion || !heroRef.current) return;
+
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 768px)", () => {
+      mediaRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const delta = images.length > 1 ? (idx === 0 ? -18 : 18) : -14;
+        gsap.fromTo(
+          el,
+          { y: -delta * 0.4 },
+          {
+            y: delta,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      });
+    });
+
+    return () => mm.revert();
+  }, [reducedMotion, images.length]);
+
   return (
-    <header className="relative bg-[#F6F0E4] pb-20 pt-24 md:pb-24 md:pt-28">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-5 pt-6 md:grid-cols-[1fr_1.08fr] md:gap-14 md:px-10 lg:px-14">
-        <div>
-          <FadeUp immediate>
-            <div className="eyebrow text-[#B56545]">{eyebrow}</div>
-          </FadeUp>
-          <SplitText
-            as="h1"
-            immediate
-            className="mt-3.5 font-serif text-[52px] font-medium leading-[0.98] text-[#2F4728] sm:text-[66px] lg:text-[84px]"
-          >
-            {headline}
-          </SplitText>
-          <FadeUp immediate delay={0.14}>
-            <p className="mt-4 max-w-[480px] text-[18px] leading-[1.6] text-[#40342D] md:text-[19px]">
-              {subtitle}
-            </p>
-          </FadeUp>
-          {ctaLabel && ctaHref && (
-            <FadeUp immediate delay={0.22} className="mt-6">
-              <MagneticButton
-                href={ctaHref}
-                variant="mustard"
-                event="Enquire"
-                trackLabel={`Hero CTA ${ctaLabel}`}
-              >
-                {ctaLabel}
-              </MagneticButton>
+    <header ref={heroRef} className="relative overflow-x-clip bg-[#F6F0E4] pb-14 pt-24 md:pb-16 md:pt-28">
+      <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-14">
+        {/* Compact restrained editorial masthead row */}
+        <div className="mb-7 flex flex-col items-start justify-between gap-5 md:mb-8 md:flex-row md:items-end md:gap-10">
+          <div className="max-w-[680px]">
+            <FadeUp immediate>
+              <div className="eyebrow text-[#B56545]">{eyebrow}</div>
             </FadeUp>
-          )}
+            <SplitText
+              as="h1"
+              immediate
+              className="mt-2 font-serif text-[36px] font-medium leading-[1.04] text-[#2F4728] sm:text-[44px] lg:text-[52px]"
+            >
+              {headline}
+            </SplitText>
+          </div>
+
+          <div className="flex flex-col items-start gap-4 md:max-w-[380px] md:items-end md:text-right">
+            <FadeUp immediate delay={0.1}>
+              <p className="text-[15px] leading-[1.58] text-[#40342D]/85 md:text-[15.5px]">
+                {subtitle}
+              </p>
+            </FadeUp>
+            {ctaLabel && ctaHref && (
+              <FadeUp immediate delay={0.16}>
+                <MagneticButton
+                  href={ctaHref}
+                  variant="mustard"
+                  event="Enquire"
+                  trackLabel={`Hero CTA ${ctaLabel}`}
+                >
+                  {ctaLabel}
+                </MagneticButton>
+              </FadeUp>
+            )}
+          </div>
         </div>
 
-        <div className={`grid gap-5 ${images.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
-          {images.map((img, i) => (
-            <ImageReveal
-              key={`${img.src}-${i}`}
-              src={img.src}
-              alt={img.alt}
-              aspectClass={img.aspectClass || "aspect-[1/1.02]"}
-              tornMask
-              aboveFold
-              parallax={false}
-              sizes="(max-width: 768px) 46vw, 25vw"
-            />
-          ))}
+        {/* Full-width oversized diptych / panoramic hero photography */}
+        <div
+          className={`grid gap-4 md:gap-5 ${
+            images.length > 1 ? "grid-cols-1 sm:grid-cols-12" : "grid-cols-1"
+          }`}
+        >
+          {images.map((img, i) => {
+            const colSpan =
+              images.length > 1
+                ? i === 0
+                  ? "sm:col-span-7"
+                  : "sm:col-span-5"
+                : "";
+            return (
+              <div
+                key={`${img.src}-${i}`}
+                ref={(el) => {
+                  mediaRefs.current[i] = el;
+                }}
+                className={colSpan}
+              >
+                <ImageReveal
+                  src={img.src}
+                  alt={img.alt}
+                  aspectClass={
+                    images.length > 1
+                      ? "aspect-[4/3] sm:aspect-auto sm:h-[48vh] sm:min-h-[340px] sm:max-h-[540px]"
+                      : "aspect-[16/9] sm:aspect-auto sm:h-[52vh] sm:min-h-[360px] sm:max-h-[560px]"
+                  }
+                  tornMask={false}
+                  aboveFold
+                  parallax={false}
+                  className="rounded-[12px] shadow-[0_18px_46px_rgba(42,29,16,0.12)]"
+                  sizes={
+                    images.length > 1
+                      ? i === 0
+                        ? "(max-width: 640px) 100vw, 56vw"
+                        : "(max-width: 640px) 100vw, 40vw"
+                      : "100vw"
+                  }
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
     </header>

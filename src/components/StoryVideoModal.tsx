@@ -1,21 +1,55 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
 import { Play, X } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 import { trackCtaClick } from "@/lib/analytics";
+import { useReducedMotion } from "./SmoothScrollProvider";
 
-export function StoryVideoFeature() {
+gsap.registerPlugin(ScrollTrigger);
+
+interface StoryVideoFeatureProps {
+  variant?: "split" | "banner";
+}
+
+export function StoryVideoFeature({ variant = "split" }: StoryVideoFeatureProps) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const portalRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (variant !== "banner" || reducedMotion || !portalRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        portalRef.current,
+        { clipPath: "inset(6% 7% 6% 7% round 24px)" },
+        {
+          clipPath: "inset(0% 0% 0% 0% round 0px)",
+          ease: "none",
+          scrollTrigger: {
+            trigger: portalRef.current,
+            start: "top 88%",
+            end: "center 50%",
+            scrub: true,
+          },
+        }
+      );
+    }, portalRef);
+
+    return () => ctx.revert();
+  }, [variant, reducedMotion]);
 
   useEffect(() => {
     if (!open) return;
@@ -105,6 +139,66 @@ export function StoryVideoFeature() {
       )}
     </AnimatePresence>
   );
+
+  if (variant === "banner") {
+    return (
+      <>
+        <div className="relative overflow-hidden bg-[#1D2B18] text-[#F6F0E4]">
+          <div ref={portalRef}>
+            <button
+              type="button"
+              onClick={handleOpen}
+              aria-label="Play Beejom aerial story film"
+              className="group relative block h-[76vh] min-h-[500px] max-h-[820px] w-full overflow-hidden text-left"
+            >
+              <Image
+                src="/images/stays/gram-sanctuary-birds.jpg"
+                alt="Aerial view of birds flying over the Beejom brick homestead at dawn"
+                fill
+                sizes="100vw"
+                className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#1A130C]/85 via-[#1A130C]/32 to-[#1A130C]/20"
+              />
+              <div className="absolute inset-0 mx-auto flex max-w-[1440px] flex-col items-start justify-end px-5 pb-14 md:flex-row md:items-end md:justify-between md:px-10 md:pb-16 lg:px-14">
+                <div className="max-w-[680px]">
+                  <div className="eyebrow text-[#F0C32A]">Our story · Short film</div>
+                  <h2 className="mt-3 font-serif text-[46px] font-medium leading-[0.98] text-white sm:text-[64px] lg:text-[78px]">
+                    A land that brings people <i className="text-[#F0C32A]">together.</i>
+                  </h2>
+                  <p className="mt-3 max-w-[440px] text-[16px] leading-[1.55] text-white/90">
+                    Watch a quiet aerial glide over Beejom.
+                  </p>
+                </div>
+
+                <div className="mt-8 flex items-center gap-4 md:mt-0">
+                  <span className="text-[13px] font-semibold uppercase tracking-[0.18em] text-white/90">
+                    Play film
+                  </span>
+                  <span className="relative flex h-[88px] w-[88px] items-center justify-center">
+                    <span
+                      aria-hidden="true"
+                      className="pulse-halo absolute inset-0 rounded-full border border-[#F0C32A]/70"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="relative flex h-[80px] w-[80px] items-center justify-center rounded-full bg-[#F0C32A] text-[#2A1D10] shadow-[0_12px_36px_rgba(0,0,0,0.3)] transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110"
+                    >
+                      <Play className="ml-1 h-8 w-8 fill-current" />
+                    </span>
+                  </span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        {mounted ? createPortal(modalNode, document.body) : null}
+      </>
+    );
+  }
 
   return (
     <>

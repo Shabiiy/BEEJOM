@@ -59,7 +59,6 @@ export default async function ProductDetailPage({
             src={product.image}
             alt={product.alt}
             aspectClass="aspect-[1.1]"
-            tornMask
             priority
             parallax={false}
             sizes="(max-width: 768px) 100vw, 48vw"
@@ -134,8 +133,8 @@ export default async function ProductDetailPage({
         </div>
       </div>
 
-      <TornSection surface="paper" tearVariant={3}>
-        <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-20 lg:px-14">
+      <TornSection surface="paper" edge="arch">
+        <div className="mx-auto max-w-[1440px] px-5 pb-28 pt-16 md:px-10 md:pb-32 md:pt-20 lg:px-14">
           <div className="eyebrow text-[#B56545]">Related products</div>
           <SplitText as="h2" className="mb-6 mt-2 font-serif text-[40px] font-medium text-[#2F4728] md:text-[48px]">
             More from the Beejom gate.

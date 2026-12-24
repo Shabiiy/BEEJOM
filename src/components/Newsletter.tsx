@@ -6,9 +6,10 @@ import { trackCtaClick } from "@/lib/analytics";
 
 interface NewsletterProps {
   description?: string;
+  onYellow?: boolean;
 }
 
-export function Newsletter({ description }: NewsletterProps) {
+export function Newsletter({ description, onYellow = false }: NewsletterProps) {
   const inputId = useId();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -50,7 +51,9 @@ export function Newsletter({ description }: NewsletterProps) {
   return (
     <div className="w-full max-w-[440px]">
       {description && (
-        <p className="mb-3 text-[15px] leading-[1.6] text-white/95">{description}</p>
+        <p className={`mb-3 text-[15px] leading-[1.6] ${onYellow ? "text-[#2A1D10]/90" : "text-white/95"}`}>
+          {description}
+        </p>
       )}
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-2.5 sm:flex-row">
         <label htmlFor={inputId} className="sr-only">
@@ -65,11 +68,13 @@ export function Newsletter({ description }: NewsletterProps) {
           placeholder="Your email address"
           aria-invalid={status === "error"}
           aria-describedby={feedback ? `${inputId}-msg` : undefined}
-          className="min-h-[44px] flex-1 rounded-full border-0 bg-[#FBF7EE] px-[18px] text-[15px] text-[#40342D] placeholder:text-[#40342D]/55"
+          className={`min-h-[44px] flex-1 rounded-full bg-[#FBF7EE] px-[18px] text-[15px] text-[#2A1D10] placeholder:text-[#40342D]/60 ${
+            onYellow ? "border border-[#2A1D10]/20 focus:border-[#2F4728] focus:outline-none" : "border-0"
+          }`}
         />
         <MagneticButton
           type="submit"
-          variant="mustard"
+          variant={onYellow ? "forest" : "mustard"}
           disabled={status === "submitting"}
           showArrow={false}
           trackLabel="Newsletter Submit"
@@ -81,7 +86,15 @@ export function Newsletter({ description }: NewsletterProps) {
         <p
           id={`${inputId}-msg`}
           role={status === "error" ? "alert" : "status"}
-          className={`mt-2 text-[13px] ${status === "error" ? "text-[#EBC66A]" : "text-white/95"}`}
+          className={`mt-2 text-[13px] font-medium ${
+            status === "error"
+              ? onYellow
+                ? "text-[#5A2525]"
+                : "text-[#EBC66A]"
+              : onYellow
+                ? "text-[#2F4728]"
+                : "text-white/95"
+          }`}
         >
           {feedback}
         </p>

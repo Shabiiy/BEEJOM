@@ -3,7 +3,11 @@ import React from "react";
 import Link from "next/link";
 import { PageHero } from "@/components/Hero";
 import { TornSection } from "@/components/TornSection";
-import { ImageReveal } from "@/components/ImageReveal";
+import { VisualTimeline, type TimelineChapter } from "@/components/VisualTimeline";
+import { KineticRibbon } from "@/components/KineticRibbon";
+import { AmbientWatermark } from "@/components/AmbientWatermark";
+import { CounterParallaxItem } from "@/components/CounterParallaxColumns";
+import { ScrollRevealText } from "@/components/ScrollRevealText";
 import { SplitText, FadeUp } from "@/components/SplitText";
 import { MagneticButton } from "@/components/MagneticButton";
 import { ABOUT_CONTENT, TEAM_MEMBERS } from "@/data/about";
@@ -13,6 +17,43 @@ export const metadata: Metadata = {
   description:
     "Rooted in care, grown by nature. Why Beejom exists, who is behind it and where it is going.",
 };
+
+const ABOUT_CHAPTERS: TimelineChapter[] = [
+  {
+    id: "origin",
+    number: "01",
+    eyebrow: ABOUT_CONTENT.origin.eyebrow,
+    title: ABOUT_CONTENT.origin.title,
+    body: ABOUT_CONTENT.origin.bodyPlaceholder,
+    isPlaceholder: true,
+    bullets: ABOUT_CONTENT.origin.bullets,
+    image: "/images/about-gathering.jpg",
+    alt: "Beejom community gathering indoors",
+    sketch: "farmhouse",
+  },
+  {
+    id: "land",
+    number: "02",
+    eyebrow: ABOUT_CONTENT.landAndAnimals.eyebrow,
+    title: ABOUT_CONTENT.landAndAnimals.title,
+    body: ABOUT_CONTENT.landAndAnimals.body,
+    bullets: ABOUT_CONTENT.landAndAnimals.bullets,
+    image: "/images/about-cattle.jpg",
+    alt: "Indigenous cattle at Beejom",
+    sketch: "cow",
+  },
+  {
+    id: "people",
+    number: "03",
+    eyebrow: ABOUT_CONTENT.peopleAndCraft.eyebrow,
+    title: ABOUT_CONTENT.peopleAndCraft.title,
+    body: ABOUT_CONTENT.peopleAndCraft.body,
+    bullets: ABOUT_CONTENT.peopleAndCraft.bullets,
+    image: "/images/projects/strijan.jpg",
+    alt: "Makers and craft at Beejom",
+    sketch: "loom",
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -27,118 +68,49 @@ export default function AboutPage() {
         ]}
       />
 
-      {/* Origin */}
-      <TornSection surface="ivory" tearVariant={2} ambient>
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-5 py-16 md:grid-cols-2 md:gap-16 md:px-10 md:py-20 lg:px-14">
-          <ImageReveal
-            src="/images/about-gathering.jpg"
-            alt="Beejom community gathering indoors"
-            aspectClass="aspect-[1.5]"
-            tornMask
-            sizes="(max-width: 768px) 100vw, 48vw"
-          />
-          <div>
-            <FadeUp>
-              <div className="eyebrow text-[#B56545]">{ABOUT_CONTENT.origin.eyebrow}</div>
-            </FadeUp>
-            <SplitText
-              as="h2"
-              className="mt-2.5 font-serif text-[42px] font-medium leading-[1.02] text-[#2F4728] md:text-[56px]"
-            >
-              {ABOUT_CONTENT.origin.title}
-            </SplitText>
-            <p className="mt-3.5 text-[17px] leading-[1.7]">
-              <span className="placeholder-tag">{ABOUT_CONTENT.origin.bodyPlaceholder}</span>
-            </p>
-            <ul className="mt-3.5 list-disc space-y-1.5 pl-5 text-[16px] leading-[1.8]">
-              {ABOUT_CONTENT.origin.bullets.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </TornSection>
+      <KineticRibbon
+        words={["Origin", "Soil", "Cattle", "Makers", "Community"]}
+        tone="ivory"
+        direction="left"
+      />
 
-      {/* Land and animals */}
-      <TornSection surface="paper" tearVariant={3}>
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-5 py-16 md:grid-cols-2 md:gap-16 md:px-10 md:py-20 lg:px-14">
-          <div>
-            <FadeUp>
-              <div className="eyebrow text-[#B56545]">{ABOUT_CONTENT.landAndAnimals.eyebrow}</div>
-            </FadeUp>
-            <SplitText
-              as="h2"
-              className="mt-2.5 font-serif text-[42px] font-medium leading-[1.02] text-[#2F4728] md:text-[56px]"
-            >
-              {ABOUT_CONTENT.landAndAnimals.title}
-            </SplitText>
-            <p className="mt-3.5 text-[17px] leading-[1.7]">{ABOUT_CONTENT.landAndAnimals.body}</p>
-            <ul className="mt-3.5 list-disc space-y-1.5 pl-5 text-[16px] leading-[1.8]">
-              {ABOUT_CONTENT.landAndAnimals.bullets.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-          </div>
-          <ImageReveal
-            src="/images/about-cattle.jpg"
-            alt="Indigenous cattle at Beejom"
-            aspectClass="aspect-[1.5]"
-            tornMask
-            sizes="(max-width: 768px) 100vw, 48vw"
-          />
-        </div>
-      </TornSection>
-
-      {/* People and craft */}
-      <TornSection surface="ivory" tearVariant={4}>
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-5 py-16 md:grid-cols-2 md:gap-16 md:px-10 md:py-20 lg:px-14">
-          <ImageReveal
-            src="/images/projects/strijan.jpg"
-            alt="Makers and craft at Beejom"
-            aspectClass="aspect-[1.85]"
-            tornMask
-            sizes="(max-width: 768px) 100vw, 48vw"
-          />
-          <div>
-            <FadeUp>
-              <div className="eyebrow text-[#B56545]">{ABOUT_CONTENT.peopleAndCraft.eyebrow}</div>
-            </FadeUp>
-            <SplitText
-              as="h2"
-              className="mt-2.5 font-serif text-[42px] font-medium leading-[1.02] text-[#2F4728] md:text-[56px]"
-            >
-              {ABOUT_CONTENT.peopleAndCraft.title}
-            </SplitText>
-            <p className="mt-3.5 text-[17px] leading-[1.7]">{ABOUT_CONTENT.peopleAndCraft.body}</p>
-            <ul className="mt-3.5 list-disc space-y-1.5 pl-5 text-[16px] leading-[1.8]">
-              {ABOUT_CONTENT.peopleAndCraft.bullets.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </TornSection>
-
-      {/* How it connects */}
-      <TornSection surface="forest" tearVariant={5}>
-        <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-20 lg:px-14">
+      {/* Scroll-Drawn Visual Journey Timeline */}
+      <TornSection surface="ivory" edge="flat" ambient>
+        <div className="mx-auto max-w-[1440px] px-5 pt-16 text-center md:px-10 md:pt-20 lg:px-14">
           <FadeUp>
-            <div className="eyebrow text-[#EBC66A]">How it connects</div>
+            <div className="eyebrow text-[#B56545]">Our journey</div>
           </FadeUp>
           <SplitText
             as="h2"
-            className="mb-6 mt-2.5 font-serif text-[40px] font-medium leading-[1.02] text-[#F6F0E4] md:text-[52px]"
+            className="mt-2.5 font-serif text-[42px] font-medium leading-[1.02] text-[#2F4728] md:text-[58px]"
+          >
+            From one gate to a living ecosystem.
+          </SplitText>
+        </div>
+        <VisualTimeline chapters={ABOUT_CHAPTERS} />
+      </TornSection>
+
+      {/* How it connects */}
+      <TornSection surface="forest" edge="arch">
+        <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24 lg:px-14">
+          <FadeUp>
+            <div className="eyebrow text-[#F0C32A]">How it connects</div>
+          </FadeUp>
+          <SplitText
+            as="h2"
+            className="mb-8 mt-2.5 font-serif text-[40px] font-medium leading-[1.02] text-[#F6F0E4] md:text-[54px]"
           >
             Every initiative feeds the others.
           </SplitText>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-3">
             {ABOUT_CONTENT.connectedInitiatives.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="inline-flex min-h-[44px] items-center rounded-full border border-[#EBC66A] px-5 text-[14px] text-[#F6F0E4] transition-colors hover:bg-[#EBC66A] hover:text-[#2A1D10]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#F0C32A]/75 px-5 text-[15px] text-[#F6F0E4] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F0C32A] hover:text-[#2A1D10]"
               >
-                {item.label}
+                <span>{item.label}</span>
+                <span aria-hidden="true" className="opacity-70">→</span>
               </Link>
             ))}
           </div>
@@ -146,64 +118,66 @@ export default function AboutPage() {
       </TornSection>
 
       {/* People behind Beejom */}
-      <TornSection surface="ivory" tearVariant={6}>
+      <TornSection surface="ivory" edge="flat">
         <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-20 lg:px-14">
           <FadeUp>
             <div className="eyebrow text-[#B56545]">People behind Beejom</div>
           </FadeUp>
           <SplitText
             as="h2"
-            className="mb-6 mt-2.5 font-serif text-[42px] font-medium leading-[1.02] text-[#2F4728] md:text-[56px]"
+            className="mb-8 mt-2.5 font-serif text-[42px] font-medium leading-[1.02] text-[#2F4728] md:text-[56px]"
           >
             The faces of the farm.
           </SplitText>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {TEAM_MEMBERS.map((member) => (
-              <div
-                key={member.id}
-                className="flex h-[220px] items-center justify-center rounded-[4px] bg-[#FBF7EE] p-5 text-center"
-              >
-                <span className="placeholder-tag">{member.name}</span>
-              </div>
+            {TEAM_MEMBERS.map((member, idx) => (
+              <CounterParallaxItem key={member.id} offset={idx % 2 === 0 ? 14 : -14}>
+                <div className="flex h-[240px] flex-col items-center justify-center rounded-[12px] border border-[#B9AD94]/40 bg-[#FBF7EE] p-6 text-center transition-transform duration-300 hover:-translate-y-1.5 hover:shadow-md">
+                  <span className="placeholder-tag">{member.name}</span>
+                </div>
+              </CounterParallaxItem>
             ))}
           </div>
         </div>
       </TornSection>
 
-      {/* Vision */}
-      <TornSection surface="paper" tearVariant={7}>
-        <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-20 lg:px-14">
-          <FadeUp>
-            <div className="eyebrow text-[#B56545]">{ABOUT_CONTENT.vision.eyebrow}</div>
-          </FadeUp>
-          <SplitText
-            as="h2"
-            className="mb-4 mt-2.5 font-serif text-[42px] font-medium leading-[1.02] text-[#2F4728] md:text-[56px]"
-          >
-            {ABOUT_CONTENT.vision.title}
-          </SplitText>
-          <p className="max-w-[640px] text-[17px] leading-[1.7]">
-            <span className="placeholder-tag">{ABOUT_CONTENT.vision.bodyPlaceholder}</span>
-          </p>
+      {/* Vision with drifting AmbientWatermark + word-by-word illumination */}
+      <TornSection surface="paper" edge="diagonal">
+        <div className="relative overflow-hidden">
+          <AmbientWatermark text="VISION" direction="right" className="absolute inset-x-0 top-6 z-0" />
+          <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28 lg:px-14">
+            <FadeUp>
+              <div className="eyebrow text-[#B56545]">{ABOUT_CONTENT.vision.eyebrow}</div>
+            </FadeUp>
+            <ScrollRevealText
+              as="h2"
+              text={ABOUT_CONTENT.vision.title}
+              className="mb-6 mt-2.5 font-serif text-[46px] font-medium leading-[1.02] text-[#2F4728] md:text-[66px]"
+            />
+            <p className="max-w-[700px] text-[18px] leading-[1.75]">
+              <span className="placeholder-tag">{ABOUT_CONTENT.vision.bodyPlaceholder}</span>
+            </p>
+          </div>
         </div>
       </TornSection>
 
-      {/* Come and see CTA */}
-      <TornSection surface="maroon" tearVariant={8}>
-        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 px-5 py-20 text-white md:flex-row md:items-center md:px-10 lg:px-14">
+      {/* Come and see CTA — seamless logo-yellow flowing into Footer */}
+      <TornSection surface="yellow" edge="curve">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-4 px-5 pb-4 pt-6 text-[#2A1D10] md:flex-row md:items-center md:px-10 md:pb-5 md:pt-7 lg:px-14">
           <div>
-            <SplitText as="h2" className="font-serif text-[44px] font-medium leading-none md:text-[56px]">
+            <SplitText as="h2" className="font-serif text-[30px] font-medium leading-[1.06] text-[#2A1D10] md:text-[38px]">
               Come and see.
             </SplitText>
-            <p className="mt-2.5 text-[16px] text-white/90">
+            <p className="mt-1 text-[14.5px] text-[#2A1D10]/85">
               The best way to understand Beejom.
             </p>
           </div>
           <MagneticButton
             href="/visit"
-            variant="mustard"
+            variant="forest"
             event="Visit"
             trackLabel="About Bottom Visit Beejom"
+            className="px-5 py-2.5 text-[14px]"
           >
             Visit Beejom
           </MagneticButton>

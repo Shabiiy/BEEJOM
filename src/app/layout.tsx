@@ -6,6 +6,7 @@ import { CartProvider } from "@/components/CartContext";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -62,6 +63,7 @@ export default function RootLayout({
             >
               Skip to content
             </a>
+            <ScrollProgress />
             <Navbar />
             <main id="main-content">{children}</main>
             <Footer />

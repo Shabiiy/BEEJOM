@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BEEJOM_JOURNEY } from "@/data/site";
+import { LivingSeedPath } from "./LivingSeedPath";
 import { useReducedMotion } from "./SmoothScrollProvider";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -62,16 +63,13 @@ export function JourneyStrip() {
   }, [reducedMotion]);
 
   return (
-    <div ref={containerRef} className="relative pt-1">
-      <div
-        aria-hidden="true"
-        className="absolute left-0 right-0 top-0 h-[1px] bg-[#B9AD94]/40"
-      />
+    <div ref={containerRef} className="relative pt-3">
       <div
         ref={lineRef}
         aria-hidden="true"
-        className="absolute left-0 right-0 top-0 h-[1.5px] bg-[#B56545] will-change-transform"
+        className="sr-only"
       />
+      <LivingSeedPath orientation="horizontal" className="mb-3" />
       <div className="grid grid-cols-2 gap-y-5 sm:grid-cols-4 lg:grid-cols-7">
         {BEEJOM_JOURNEY.map((step) => (
           <Link

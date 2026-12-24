@@ -60,7 +60,6 @@ export default async function StoryDetailPage({
             src={story.image}
             alt={story.alt}
             aspectClass="aspect-[16/9]"
-            tornMask
             priority
             parallax={false}
             sizes="(max-width: 1024px) 100vw, 960px"
@@ -76,8 +75,8 @@ export default async function StoryDetailPage({
         </div>
       </article>
 
-      <TornSection surface="paper" tearVariant={2}>
-        <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-20 lg:px-14">
+      <TornSection surface="paper" edge="curve">
+        <div className="mx-auto max-w-[1440px] px-5 pb-28 pt-16 md:px-10 md:pb-32 md:pt-20 lg:px-14">
           <div className="eyebrow text-[#B56545]">Every story leads on</div>
           <SplitText as="h2" className="mb-6 mt-2 font-serif text-[40px] font-medium text-[#2F4728] md:text-[48px]">
             Continue into Beejom.
